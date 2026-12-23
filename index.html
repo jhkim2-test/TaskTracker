@@ -495,6 +495,72 @@
     .fs-body p + p { margin-top: 10px; }
     .fs-body strong { font-weight: 500; color: var(--text-primary); }
     .fs-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 1.25rem; }
+
+    /* ── Calendar ── */
+    body.cal-mode .summary-row, body.cal-mode .filter-bar { display:none; }
+    body.cal-mode .container { max-width:none; padding:12px 16px; }
+    #view-calendar.active { display:flex; flex-direction:column; height:calc(100vh - 76px); min-height:480px; }
+    .cal-head { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+    .cal-title { font-size:19px; font-weight:600; min-width:130px; }
+    .cal-head-right { margin-left:auto; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .cal-check { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-secondary); cursor:pointer; }
+    .cal-main { flex:1; min-height:0; display:flex; gap:12px; }
+    .cal-board { flex:1; min-width:0; display:flex; flex-direction:column; background:var(--bg-primary); border:0.5px solid var(--border-mid); border-radius:var(--radius-md); overflow:hidden; }
+    .cal-dow { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); border-bottom:0.5px solid var(--border-mid); font-size:12px; color:var(--text-secondary); text-align:center; }
+    .cal-dow span { padding:6px 0; }
+    .cal-weeks { flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; }
+    .cal-week { position:relative; flex:1 0 98px; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); }
+    .cal-week + .cal-week { border-top:0.5px solid var(--border-light); }
+    .cal-day { position:relative; padding:4px 6px; cursor:pointer; min-width:0; }
+    .cal-day + .cal-day { border-left:0.5px solid var(--border-light); }
+    .cal-day:hover { background:var(--bg-secondary); }
+    .cal-day.out { background:var(--bg-secondary); }
+    .cal-day.out .cal-num { opacity:0.45; }
+    .cal-day.drop { background:#2E7CD633; }
+    .cal-num { display:inline-flex; align-items:center; justify-content:center; min-width:21px; height:21px; font-size:12px; font-family:inherit; border:none; background:none; border-radius:11px; color:var(--text-primary); cursor:pointer; }
+    .cal-sun { color:#C0392B; }
+    .cal-sat { color:#2E7CD6; }
+    .cal-num.today { background:#185FA5; color:#fff; font-weight:600; }
+    .cal-more { position:absolute; left:4px; right:4px; bottom:2px; height:19px; border:none; background:none; font-family:inherit; font-size:11px; text-align:left; padding:0 5px; color:var(--text-secondary); cursor:pointer; border-radius:4px; }
+    .cal-more:hover { background:var(--bg-tertiary); }
+    .cal-seg { position:absolute; pointer-events:none; }
+    .cal-seg > * { pointer-events:auto; }
+    .cal-bar, .cal-sub { display:flex; align-items:center; gap:5px; height:20px; margin-bottom:2px; padding:0 6px; font-size:12px; border-radius:4px; cursor:pointer; overflow:hidden; }
+    .cal-bar { font-weight:500; }
+    .cal-bar.from-before { border-top-left-radius:0; border-bottom-left-radius:0; }
+    .cal-bar.to-after { border-top-right-radius:0; border-bottom-right-radius:0; }
+    .cal-bar.drop { outline:2px solid #2E7CD6; outline-offset:-1px; }
+    .cal-bar.is-task { background:var(--bg-primary); color:var(--text-primary); border:0.5px solid var(--border-mid); }
+    .cal-sub { margin-left:10px; color:var(--text-secondary); background:var(--bg-secondary); }
+    .cal-text { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .cal-time { font-weight:400; opacity:0.8; flex-shrink:0; }
+    .cal-badge { font-size:11px; font-weight:400; flex-shrink:0; }
+    .cal-box { width:13px; height:13px; margin:0; flex-shrink:0; cursor:pointer; }
+    .is-finished .cal-text { text-decoration:line-through; opacity:0.6; }
+    .cal-side { width:250px; flex-shrink:0; display:flex; flex-direction:column; background:var(--bg-primary); border:0.5px solid var(--border-mid); border-radius:var(--radius-md); overflow:hidden; }
+    .cal-side.closed { display:none; }
+    .cal-side.drop { outline:2px solid #2E7CD6; }
+    .cal-side-head { padding:10px 12px; border-bottom:0.5px solid var(--border-light); }
+    .cal-side-head strong { font-size:13px; font-weight:600; }
+    .cal-side-head p { font-size:12px; color:var(--text-secondary); margin:4px 0 8px; line-height:1.45; }
+    .cal-side-head input { width:100%; font-family:inherit; font-size:13px; padding:5px 9px; border-radius:var(--radius-md); border:0.5px solid var(--border-mid); background:var(--bg-primary); color:var(--text-primary); }
+    .cal-side-list { flex:1; overflow-y:auto; padding:8px 10px; }
+    .cal-side-group { font-size:12px; color:var(--text-secondary); margin:8px 2px 4px; }
+    .cal-side-task { display:flex; align-items:center; gap:6px; padding:7px 9px; margin-bottom:5px; font-size:13px; border:0.5px solid var(--border-light); border-radius:6px; background:var(--bg-primary); cursor:grab; }
+    .cal-side-task:hover { border-color:var(--border-mid); }
+    .cal-side-task .cal-badge { color:#2E7CD6; }
+    @media (max-width:760px) { .cal-main { flex-direction:column; } .cal-side { width:auto; max-height:210px; } }
+    .cal-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .cal-colors { display:flex; gap:8px; }
+    .cal-color { width:26px; height:26px; border-radius:50%; border:2px solid transparent; cursor:pointer; }
+    .cal-color.on { border-color:var(--text-primary); }
+    .cal-error { font-size:12px; color:#C0392B; min-height:16px; }
+    .cal-link { display:flex; align-items:center; gap:8px; font-size:13px; padding:6px 9px; margin-bottom:5px; background:var(--bg-secondary); border-radius:6px; }
+    .cal-link button { border:none; background:none; color:var(--text-secondary); cursor:pointer; font-size:13px; padding:0 3px; }
+    .cal-memo { width:100%; min-height:64px; resize:vertical; font-family:inherit; font-size:13px; padding:8px 10px; border-radius:var(--radius-md); border:0.5px solid var(--border-mid); background:var(--bg-primary); color:var(--text-primary); }
+    .cal-toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:180; display:none; align-items:center; gap:12px; padding:9px 12px 9px 16px; border-radius:20px; font-size:13px; background:var(--text-primary); color:var(--bg-primary); }
+    .cal-toast.open { display:flex; }
+    .cal-toast button { border:none; background:none; color:inherit; font-family:inherit; font-size:13px; font-weight:600; text-decoration:underline; cursor:pointer; }
   </style>
 </head>
 <body>
@@ -521,6 +587,7 @@
       <button class="tab active" onclick="switchTab(&#39;board&#39;,this)">📋 보드</button>
       <button class="tab" onclick="switchTab(&#39;list&#39;,this)">📄 목록</button>
       <button class="tab" id="tab-done" onclick="switchTab(&#39;done&#39;,this)">✅ 완료</button>
+      <button class="tab" onclick="switchTab(&#39;calendar&#39;,this)">📅 캘린더</button>
       <button class="tab" onclick="openMemoModal()">📝 메모장</button>
     </div>
     <button class="btn btn-primary" onclick="openCreateModal()">＋ 세부업무</button>
@@ -590,6 +657,35 @@
       </select>
     </div>
     <div class="project-list" id="done-list"></div>
+  </div>
+
+  <!-- ── Calendar view ── -->
+  <div id="view-calendar" class="view">
+    <div class="cal-head">
+      <button class="btn btn-sm" onclick="calMove(-1)" aria-label="이전 달">‹</button>
+      <button class="btn btn-sm" onclick="calMove(0)">오늘</button>
+      <button class="btn btn-sm" onclick="calMove(1)" aria-label="다음 달">›</button>
+      <div class="cal-title" id="cal-title"></div>
+      <div class="cal-head-right">
+        <label class="cal-check" title="끄면 캘린더 날짜와 업무 마감일을 따로 관리해요"><input type="checkbox" id="cal-sync" onchange="calSetSync(this.checked)"> 업무를 옮기면 마감일도 변경</label>
+        <button class="btn btn-sm" onclick="calToggleSide()">업무 목록</button>
+        <button class="btn btn-sm btn-primary" onclick="openEventModal(null, calToday())">＋ 일정</button>
+      </div>
+    </div>
+    <div class="cal-main">
+      <div class="cal-board">
+        <div class="cal-dow"><span class="cal-sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="cal-sat">토</span></div>
+        <div class="cal-weeks" id="cal-weeks"></div>
+      </div>
+      <div class="cal-side" id="cal-side">
+        <div class="cal-side-head">
+          <strong>완료 안 된 업무</strong>
+          <p>날짜에 놓으면 등록되고, 일정 위에 놓으면 그 일정에 연동돼요. 등록한 업무를 여기로 끌어오면 캘린더에서 빠져요.</p>
+          <input type="text" id="cal-search" placeholder="업무 검색..." oninput="renderCalSide()">
+        </div>
+        <div class="cal-side-list" id="cal-side-list"></div>
+      </div>
+    </div>
   </div>
 
 </div><!-- /container -->
@@ -671,6 +767,8 @@
         <div class="field">
           <label>마감일</label>
           <input type="date" id="e-due">
+          <label class="cal-check" style="margin-top:8px;"><input type="checkbox" id="e-cal" style="width:auto;"> <span id="e-cal-label">캘린더에 등록</span></label>
+          <div class="cal-error" id="e-cal-error" role="alert"></div>
         </div>
         <div class="field field-note" style="flex:1;display:flex;flex-direction:column;">
           <label>업무내용</label>
@@ -742,6 +840,42 @@
   </div>
 </div>
 
+<!-- ══════════════════════════════════════
+     EVENT MODAL  (캘린더 일정)
+══════════════════════════════════════ -->
+<div class="modal-bg" id="event-modal-bg">
+  <div class="modal">
+    <div class="modal-header"><h2 id="ev-heading">새 일정</h2></div>
+    <div class="field">
+      <label for="ev-title">일정 이름 *</label>
+      <input type="text" id="ev-title" placeholder="일정 이름 입력" onkeydown="if(event.key==='Enter'&&!event.isComposing)saveEvent()">
+    </div>
+    <div class="cal-row">
+      <div class="field"><label for="ev-start">시작일</label><input type="date" id="ev-start" onchange="evStartChanged()"></div>
+      <div class="field"><label for="ev-end">종료일</label><input type="date" id="ev-end"></div>
+      <div class="field"><label for="ev-time">시작 시간 (비우면 종일)</label><input type="time" id="ev-time"></div>
+      <div class="field"><label for="ev-time-end">종료 시간</label><input type="time" id="ev-time-end"></div>
+    </div>
+    <div class="field"><label>색상</label><div class="cal-colors" id="ev-colors"></div></div>
+    <div class="field">
+      <label for="ev-link">연동할 업무</label>
+      <div id="ev-links"></div>
+      <select id="ev-link" onchange="evAddLink(this.value)"></select>
+    </div>
+    <div class="field"><label for="ev-memo">메모</label><textarea class="cal-memo" id="ev-memo"></textarea></div>
+    <div class="cal-error" id="ev-error" role="alert"></div>
+    <div class="modal-footer">
+      <button class="btn" id="ev-delete" style="color:#A32D2D;" onclick="deleteEvent()">🗑 삭제</button>
+      <div class="modal-footer-right">
+        <button class="btn" onclick="closeEventModal()">취소</button>
+        <button class="btn btn-primary" onclick="saveEvent()">저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cal-toast" id="cal-toast" role="status"><span id="cal-toast-text"></span><button id="cal-toast-undo">되돌리기</button></div>
+
 <!-- ── Auto save modal ── -->
 <div class="modal-bg" id="fs-modal-bg">
   <div class="modal">
@@ -765,7 +899,7 @@ const STATUS_CYCLE    = ['todo','inprogress','wait','done'];
 const STATUS_LABELS   = { todo:'할 일', inprogress:'진행 중', wait:'대기', done:'완료' };
 const STATUS_CLASS    = { todo:'s-todo', inprogress:'s-inprogress', wait:'s-wait', done:'s-done' };
 
-let tasks = [], projects = [], goals = [], editId = null;
+let tasks = [], projects = [], goals = [], events = [], editId = null;
 let cStatusVal = 'todo', eStatusVal = 'todo';
 const NO_PROJECT = '__none__', UNGROUPED = '__ungrouped__';
 const TODO_VIEW = '__todo__';
@@ -780,6 +914,8 @@ function load() {
   try { tasks    = JSON.parse(localStorage.getItem('ws_tasks')    || '[]'); } catch(e) { tasks = []; }
   try { projects = JSON.parse(localStorage.getItem('ws_projects') || '["웹 리디자인","앱 개발","마케팅","기타"]'); } catch(e) { projects = []; }
   try { goals    = JSON.parse(localStorage.getItem('ws_goals')    || '[]'); } catch(e) { goals = []; }
+  events = fsReadJsonKey('ws_events', []);
+  if (!Array.isArray(events)) events = [];
   /* migrate old 'review' → 'wait' */
   tasks.forEach(t => { if (t.status === 'review') t.status = 'wait'; });
 }
@@ -787,6 +923,7 @@ function persist() {
   localStorage.setItem('ws_tasks',    JSON.stringify(tasks));
   localStorage.setItem('ws_projects', JSON.stringify(projects));
   localStorage.setItem('ws_goals',    JSON.stringify(goals));
+  localStorage.setItem('ws_events',   JSON.stringify(events));
   fsScheduleSave();
 }
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
@@ -1505,6 +1642,7 @@ function renderAll() {
   renderBoard();
   renderList();
   renderDone();
+  renderCalendar();
 }
 
 /* ══════════════════════════════════════
@@ -1515,6 +1653,8 @@ function switchTab(tab, el) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   el.classList.add('active');
   document.getElementById('view-' + tab).classList.add('active');
+  document.body.classList.toggle('cal-mode', tab === 'calendar');
+  renderCalendar();
 }
 
 /* ══════════════════════════════════════
@@ -1643,6 +1783,9 @@ function openEditModal(id) {
   /* main fields */
   document.getElementById('e-title').value = t.title;
   document.getElementById('e-due').value   = t.due || '';
+  document.getElementById('e-cal').checked = !!t.calDate;
+  document.getElementById('e-cal-label').textContent = t.calDate ? `캘린더에 등록됨 (${calLabel(t.calDate)})` : '마감일에 맞춰 캘린더에 등록';
+  document.getElementById('e-cal-error').textContent = '';
   /* 리치 에디터에 저장된 HTML 로드 */
   const editor = document.getElementById('e-note-editor');
   editor.innerHTML = t.note || '';
@@ -1697,6 +1840,17 @@ function saveEditTask() {
   const title = document.getElementById('e-title').value.trim();
   if (!title) { document.getElementById('e-title').focus(); return; }
   const orig = tasks.find(t => t.id === editId) || {};
+  const due = document.getElementById('e-due').value;
+  let calDay = null;
+  if (document.getElementById('e-cal').checked) {
+    calDay = orig.calDate || due;
+    if (!calDay) {
+      document.getElementById('e-cal-error').textContent = '캘린더에 등록하려면 마감일을 정해 주세요.';
+      document.getElementById('e-due').focus();
+      return;
+    }
+    if (calSyncOn() && due && due !== orig.due) calDay = due;   /* 마감일을 바꾸면 캘린더 날짜도 따라간다 */
+  }
   const data = {
     ...orig,   /* 화면에서 다루지 않는 필드(보류 중인 반복 설정 등) 유지 */
     id:        editId,
@@ -1704,7 +1858,8 @@ function saveEditTask() {
     project:   document.getElementById('e-project').value,
     goalId:    document.getElementById('e-goal').value,
     priority:  getSelectedPriority('e'),
-    due:       document.getElementById('e-due').value,
+    due,
+    calDate:   calDay,
     status:    eStatusVal,
     note:      document.getElementById('e-note-editor').innerHTML,
     createdAt: orig.createdAt || Date.now(),
@@ -1721,7 +1876,13 @@ function saveEditTask() {
 function askDelete(title, message, run) {
   fsShowModal(title, `<p>${escHtml(message)}</p>`, [
     { label:'취소', run:fsCloseModal },
-    { label:'삭제', primary:true, run:() => { fsCloseModal(); run(); persist(); renderAll(); } }
+    { label:'삭제', primary:true, run:() => {
+      fsCloseModal();
+      run();
+      events.forEach(ev => { ev.taskIds = eventTasks(ev).map(t => t.id); });   /* 삭제된 업무의 연동 정리 */
+      persist();
+      renderAll();
+    } }
   ]);
 }
 function deleteTask(id) {
@@ -1771,6 +1932,345 @@ function deleteProject(i) {
   const count = projectTasks(name).length;
   askDelete(`"${name}" 프로젝트를 삭제할까요?`, count ? `세부업무 ${count}개는 삭제되지 않고 '프로젝트 없음'으로 옮겨집니다.` : '이 프로젝트에는 세부업무가 없습니다.', () => {
     projects.splice(projects.indexOf(name), 1);
+  });
+}
+
+/* ══════════════════════════════════════
+   CALENDAR
+   일정(events)은 업무와 따로 저장하며 보드·목록·완료·통계에 나오지 않는다.
+   업무를 날짜에 등록하면 업무의 calDate에, 일정에 연동하면 일정의 taskIds에 기록한다.
+══════════════════════════════════════ */
+const CAL_COLORS = {
+  blue:['#D6E8FA','#12497F'], green:['#DDEFCB','#2F580D'], orange:['#FBE3BF','#73430A'],
+  red:['#F9D7D7','#8B2424'], purple:['#E5DDF8','#4B3490'], gray:['#E2E2DF','#40403D']
+};
+const CAL_ROW = 22, CAL_TOP = 28, CAL_MAX_SUBS = 3;
+let calMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let calDrag = null;    /* { kind:'task'|'event', id, grabbed } */
+let evId = null, evColor = 'blue', evLinks = [];
+let calToastTimer = null;
+
+function calYmd(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function calDate(s) { return new Date(s + 'T00:00:00'); }
+function calToday() { return calYmd(new Date()); }
+function calAdd(s, n) { const d = calDate(s); d.setDate(d.getDate() + n); return calYmd(d); }
+function calDiff(a, b) { return Math.round((calDate(b) - calDate(a)) / 86400000); }
+function calLabel(s) { return calDate(s).toLocaleDateString('ko-KR', { month:'long', day:'numeric', weekday:'short' }); }
+function calSyncOn() { return localStorage.getItem('ws_cal_sync') !== '0'; }
+function calSetSync(on) { localStorage.setItem('ws_cal_sync', on ? '1' : '0'); }
+function calIsOpen() { return document.getElementById('view-calendar').classList.contains('active'); }
+function eventTasks(ev) { return (ev.taskIds || []).map(id => tasks.find(t => t.id === id)).filter(Boolean); }
+function calMove(n) {
+  const base = n ? calMonth : new Date();
+  calMonth = new Date(base.getFullYear(), base.getMonth() + n, 1);
+  renderCalendar();
+}
+function calToggleSide() {
+  const closed = document.getElementById('cal-side').classList.toggle('closed');
+  localStorage.setItem('ws_cal_side', closed ? '0' : '1');
+  renderCalendar();
+}
+function calToast(message, undo) {
+  const box = document.getElementById('cal-toast');
+  document.getElementById('cal-toast-text').textContent = message;
+  document.getElementById('cal-toast-undo').onclick = () => { box.classList.remove('open'); undo(); persist(); renderAll(); };
+  box.classList.add('open');
+  clearTimeout(calToastTimer);
+  calToastTimer = setTimeout(() => box.classList.remove('open'), 7000);
+}
+
+/* 달력에 그릴 항목: 직접 쓴 일정 + 날짜에 등록한 업무 */
+function calItems() {
+  return [
+    ...events.map(ev => ({ ev, start:ev.start, end:ev.end, time:ev.time || '', subs:eventTasks(ev) })),
+    ...tasks.filter(t => t.calDate).map(t => ({ task:t, start:t.calDate, end:t.calDate, time:'', subs:[] }))
+  ].sort((a,b) => a.start.localeCompare(b.start) || b.end.localeCompare(a.end) || a.time.localeCompare(b.time) || !!a.task - !!b.task);
+}
+/* 한 주의 칸 배치. 자리가 모자라면 연동 업무를 접고, 그래도 모자라면 "더 보기"로 센다 */
+function calLayout(items, first, showSubs, cap) {
+  const last = calAdd(first, 6), used = Array.from({ length:7 }, () => []), hidden = Array(7).fill(0), segs = [];
+  items.filter(it => it.start <= last && it.end >= first).forEach(it => {
+    const from = Math.max(0, calDiff(first, it.start)), to = Math.min(6, calDiff(first, it.end));
+    const place = size => {
+      for (let lane = 0; lane + size <= cap; lane++) {
+        let free = true;
+        for (let d = from; d <= to; d++) for (let r = lane; r < lane + size; r++) if (used[d][r]) free = false;
+        if (free) return lane;
+      }
+      return -1;
+    };
+    let size = 1 + (it.start >= first || showSubs ? Math.min(it.subs.length, CAL_MAX_SUBS) : 0);
+    let lane = place(size);
+    if (lane < 0 && size > 1) { size = 1; lane = place(1); }
+    for (let d = from; d <= to; d++) {
+      if (lane < 0) hidden[d]++;
+      else for (let r = lane; r < lane + size; r++) used[d][r] = true;
+    }
+    if (lane >= 0) segs.push({ it, from, to, lane, size, before:it.start < first, after:it.end > last });
+  });
+  return { segs, hidden };
+}
+function calBoxHtml(t) {
+  return `<input type="checkbox" class="cal-box" data-check="${escHtml(t.id)}" title="완료 표시" aria-label="${escHtml(t.title)} 완료"${t.status === 'done' ? ' checked' : ''}>`;
+}
+function calBarHtml(it, extra = '', folded = true) {
+  if (it.task) {
+    const t = it.task;
+    return `<div class="cal-bar is-task${t.status === 'done' ? ' is-finished' : ''}" draggable="true" tabindex="0" role="button" data-task="${escHtml(t.id)}" title="${escHtml(t.title)}">${calBoxHtml(t)}<span class="cal-text">${escHtml(t.title)}</span></div>`;
+  }
+  const { ev } = it, [bg, fg] = CAL_COLORS[ev.color] || CAL_COLORS.blue;
+  const badge = folded && it.subs.length ? `<span class="cal-badge">업무 ${it.subs.filter(t => t.status === 'done').length}/${it.subs.length}</span>` : '';
+  return `<div class="cal-bar${extra}" style="background:${bg};color:${fg};" draggable="true" tabindex="0" role="button" data-event="${escHtml(ev.id)}" title="${escHtml(ev.title)}">${ev.time ? `<span class="cal-time">${escHtml(ev.time)}</span>` : ''}<span class="cal-text">${escHtml(ev.title)}</span>${badge}</div>`;
+}
+function calSubHtml(t) {
+  return `<div class="cal-sub${t.status === 'done' ? ' is-finished' : ''}" tabindex="0" role="button" data-task="${escHtml(t.id)}" title="${escHtml(t.title)}">${calBoxHtml(t)}<span class="cal-text">${escHtml(t.title)}</span></div>`;
+}
+function calSegHtml(s) {
+  const extra = (s.before ? ' from-before' : '') + (s.after ? ' to-after' : '');
+  const room = s.size - 1, over = s.it.subs.length > room;
+  let subs = '';
+  if (room) {
+    subs = s.it.subs.slice(0, over ? room - 1 : room).map(calSubHtml).join('');
+    if (over) subs += `<div class="cal-sub" data-event="${escHtml(s.it.ev.id)}">외 업무 ${s.it.subs.length - room + 1}개</div>`;
+  }
+  return `<div class="cal-seg" style="left:calc(${s.from / 7 * 100}% + ${s.before ? 0 : 3}px);width:calc(${(s.to - s.from + 1) / 7 * 100}% - ${(s.before ? 0 : 3) + (s.after ? 0 : 3)}px);top:${CAL_TOP + s.lane * CAL_ROW}px;">${calBarHtml(s.it, extra, !room)}${subs}</div>`;
+}
+function renderCalendar() {
+  if (!calIsOpen()) return;
+  document.getElementById('cal-title').textContent = `${calMonth.getFullYear()}년 ${calMonth.getMonth() + 1}월`;
+  document.getElementById('cal-sync').checked = calSyncOn();
+  document.getElementById('cal-side').classList.toggle('closed', localStorage.getItem('ws_cal_side') === '0');
+  renderCalSide();
+
+  const box = document.getElementById('cal-weeks'), items = calItems(), today = calToday();
+  const month = calMonth.getMonth(), days = new Date(calMonth.getFullYear(), month + 1, 0).getDate();
+  const start = calAdd(calYmd(calMonth), -calMonth.getDay()), count = Math.ceil((calMonth.getDay() + days) / 7);
+  const cap = Math.max(1, Math.floor((Math.max(98, box.clientHeight / count) - CAL_TOP) / CAL_ROW));
+  let html = '';
+  for (let w = 0; w < count; w++) {
+    const first = calAdd(start, w * 7);
+    let plan = calLayout(items, first, w === 0, cap);
+    if (plan.hidden.some(Boolean)) plan = calLayout(items, first, w === 0, cap - 1);   /* 맨 아래 줄은 "더 보기" 자리 */
+    html += `<div class="cal-week" data-first="${first}">`;
+    for (let d = 0; d < 7; d++) {
+      const day = calAdd(first, d), date = calDate(day);
+      const cls = day === today ? ' today' : d === 0 ? ' cal-sun' : d === 6 ? ' cal-sat' : '';
+      html += `<div class="cal-day${date.getMonth() === month ? '' : ' out'}" data-day="${day}"><button class="cal-num${cls}" aria-label="${calLabel(day)} 일정 추가">${date.getDate()}</button>${plan.hidden[d] ? `<button class="cal-more" data-more="${day}">+${plan.hidden[d]}개 더 보기</button>` : ''}</div>`;
+    }
+    html += plan.segs.map(calSegHtml).join('') + '</div>';
+  }
+  box.innerHTML = html;
+}
+function renderCalSide() {
+  const q = document.getElementById('cal-search').value.trim().toLowerCase();
+  const list = activeTasks().filter(t => !q || `${t.title} ${t.project || ''} ${goalTitle(t)}`.toLowerCase().includes(q));
+  const groups = new Map();
+  list.forEach(t => { const key = t.project || '프로젝트 없음'; groups.set(key, [...(groups.get(key) || []), t]); });
+  document.getElementById('cal-side-list').innerHTML = [...groups].map(([name, own]) =>
+    `<div class="cal-side-group">${escHtml(name)}</div>` + own.map(t =>
+      `<div class="cal-side-task" draggable="true" tabindex="0" role="button" data-task="${escHtml(t.id)}" title="${escHtml(t.title)}"><span class="cal-text">${escHtml(t.title)}</span>${t.calDate ? `<span class="cal-badge">📅 ${calDate(t.calDate).getMonth() + 1}/${calDate(t.calDate).getDate()}</span>` : ''}</div>`).join('')
+  ).join('') || `<div class="empty-col">${q ? '검색 결과가 없어요' : '완료 안 된 업무가 없어요'}</div>`;
+}
+function calShowDay(day) {
+  const html = calItems().filter(it => it.start <= day && it.end >= day)
+    .map(it => calBarHtml(it, '', false) + it.subs.map(calSubHtml).join('')).join('');
+  fsShowModal(calLabel(day), `<div id="cal-day-list">${html}</div>`, [
+    { label:'닫기', run:fsCloseModal },
+    { label:'＋ 일정', primary:true, run:() => { fsCloseModal(); openEventModal(null, day); } }
+  ]);
+  const list = document.getElementById('cal-day-list');
+  list.onclick = calClick;
+  list.onkeydown = calKey;
+}
+
+/* ── 클릭 ── */
+function calClick(e) {
+  const at = sel => e.target.closest(sel);
+  const inDayList = !!at('#cal-day-list');
+  const check = at('[data-check]');
+  if (check) { if (inDayList) fsCloseModal(); toggleDone(check.dataset.check); return; }
+  const more = at('[data-more]');
+  if (more) { calShowDay(more.dataset.more); return; }
+  const item = at('[data-task],[data-event]');
+  if (item) {
+    if (inDayList) fsCloseModal();
+    if (item.dataset.task) openEditModal(item.dataset.task); else openEventModal(item.dataset.event);
+    return;
+  }
+  const day = at('[data-day]');
+  if (day) openEventModal(null, day.dataset.day);
+}
+function calKey(e) {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"]')) { e.preventDefault(); calClick(e); }
+}
+
+/* ── 드래그 ── */
+function calDayAt(e) {
+  const week = e.target.closest('.cal-week');
+  if (!week) return null;
+  const r = week.getBoundingClientRect();
+  return calAdd(week.dataset.first, Math.min(6, Math.max(0, Math.floor((e.clientX - r.left) / r.width * 7))));
+}
+/* 업무를 일정 위로 끌면 그 일정이, 그 밖에는 날짜 칸이 놓을 곳이 된다 */
+function calDropAt(e) {
+  if (!calDrag) return null;
+  if (e.target.closest('#cal-side')) {
+    const t = calDrag.kind === 'task' && tasks.find(x => x.id === calDrag.id);
+    return t && t.calDate ? { remove:true, el:document.getElementById('cal-side') } : null;
+  }
+  const bar = calDrag.kind === 'task' && e.target.closest('.cal-bar[data-event]');
+  if (bar) return { event:bar.dataset.event, el:bar };
+  const day = calDayAt(e);
+  return day && { day, el:document.querySelector(`#cal-weeks [data-day="${day}"]`) };
+}
+function calMarkDrop(el) {
+  document.querySelectorAll('#view-calendar .drop').forEach(x => { if (x !== el) x.classList.remove('drop'); });
+  if (el) el.classList.add('drop');
+}
+function calPlaceTask(id, day) {
+  const t = tasks.find(x => x.id === id);
+  if (!t || (t.calDate === day && (!calSyncOn() || t.due === day))) return;
+  const before = { calDate:t.calDate, due:t.due };
+  t.calDate = day;
+  if (calSyncOn()) t.due = day;
+  const dueChanged = (before.due || '') !== (t.due || '');
+  persist();
+  renderAll();
+  calToast(dueChanged ? `캘린더 날짜와 마감일을 ${calLabel(day)}로 바꿨어요` : `${calLabel(day)}에 등록했어요`, () => {
+    const now = tasks.find(x => x.id === id);
+    if (now) Object.assign(now, before);
+  });
+}
+function calUnplaceTask(id) {
+  const t = tasks.find(x => x.id === id), before = t.calDate;
+  t.calDate = null;
+  persist();
+  renderAll();
+  calToast('캘린더에서 뺐어요. 업무는 보드에 그대로 있어요', () => {
+    const now = tasks.find(x => x.id === id);
+    if (now) now.calDate = before;
+  });
+}
+function calLinkTask(eventId, taskId) {
+  const ev = events.find(x => x.id === eventId);
+  if (!ev || (ev.taskIds || []).includes(taskId)) return;
+  ev.taskIds = [...(ev.taskIds || []), taskId];
+  persist();
+  renderAll();
+  calToast(`"${ev.title}" 일정에 업무를 연동했어요`, () => {
+    const now = events.find(x => x.id === eventId);
+    if (now) now.taskIds = now.taskIds.filter(x => x !== taskId);
+  });
+}
+function calMoveEvent(id, days) {
+  const ev = events.find(x => x.id === id);
+  if (!ev || !days) return;
+  const shift = n => { const now = events.find(x => x.id === id); if (now) { now.start = calAdd(now.start, n); now.end = calAdd(now.end, n); } };
+  shift(days);
+  persist();
+  renderAll();
+  calToast(`일정을 ${calLabel(ev.start)}로 옮겼어요`, () => shift(-days));
+}
+const calView = document.getElementById('view-calendar');
+document.getElementById('cal-weeks').addEventListener('click', calClick);
+document.getElementById('cal-side-list').addEventListener('click', calClick);
+calView.addEventListener('keydown', calKey);
+calView.addEventListener('dragstart', e => {
+  const el = e.target.closest && e.target.closest('[draggable="true"]');
+  if (!el) return;
+  calDrag = el.dataset.task ? { kind:'task', id:el.dataset.task } : { kind:'event', id:el.dataset.event, grabbed:calDayAt(e) };
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', calDrag.id);
+  document.getElementById('cal-toast').classList.remove('open');   /* 안내 띠가 놓을 칸을 가리지 않게 */
+});
+calView.addEventListener('dragover', e => {
+  const drop = calDropAt(e);
+  calMarkDrop(drop && drop.el);
+  if (drop) e.preventDefault();
+});
+calView.addEventListener('drop', e => {
+  const drop = calDropAt(e), drag = calDrag;
+  calMarkDrop(null);
+  calDrag = null;
+  if (!drop) return;
+  e.preventDefault();
+  if (drop.remove) calUnplaceTask(drag.id);
+  else if (drop.event) calLinkTask(drop.event, drag.id);
+  else if (drag.kind === 'task') calPlaceTask(drag.id, drop.day);
+  else calMoveEvent(drag.id, calDiff(drag.grabbed, drop.day));
+});
+calView.addEventListener('dragend', () => { calDrag = null; calMarkDrop(null); });
+window.addEventListener('resize', renderCalendar);
+
+/* ── 일정 창 ── */
+function openEventModal(id, day) {
+  const ev = id ? events.find(x => x.id === id) : { title:'', start:day, end:day, color:'blue', taskIds:[] };
+  if (!ev) return;
+  evId = id;
+  evColor = CAL_COLORS[ev.color] ? ev.color : 'blue';
+  evLinks = eventTasks(ev).map(t => t.id);
+  const set = (field, value) => { document.getElementById('ev-' + field).value = value || ''; };
+  set('title', ev.title); set('start', ev.start); set('end', ev.end);
+  set('time', ev.time); set('time-end', ev.timeEnd); set('memo', ev.memo);
+  document.getElementById('ev-start').dataset.prev = ev.start;
+  document.getElementById('ev-heading').textContent = id ? '일정 수정' : '새 일정';
+  document.getElementById('ev-delete').style.visibility = id ? 'visible' : 'hidden';
+  document.getElementById('ev-error').textContent = '';
+  evRenderColors();
+  evRenderLinks();
+  document.getElementById('event-modal-bg').classList.add('open');
+  setTimeout(() => document.getElementById('ev-title').focus(), 50);
+}
+function closeEventModal() { document.getElementById('event-modal-bg').classList.remove('open'); }
+/* 시작일을 바꾸면 일정 길이를 유지한 채 종료일도 따라간다 */
+function evStartChanged() {
+  const start = document.getElementById('ev-start'), end = document.getElementById('ev-end');
+  if (!start.value) return;
+  if (end.value && start.dataset.prev) end.value = calAdd(start.value, Math.max(0, calDiff(start.dataset.prev, end.value)));
+  start.dataset.prev = start.value;
+}
+function evPickColor(name) { evColor = name; evRenderColors(); }
+function evRenderColors() {
+  const names = { blue:'파랑', green:'초록', orange:'주황', red:'빨강', purple:'보라', gray:'회색' };
+  document.getElementById('ev-colors').innerHTML = Object.keys(CAL_COLORS).map(c =>
+    `<button type="button" class="cal-color${c === evColor ? ' on' : ''}" style="background:${CAL_COLORS[c][0]};" title="${names[c]}" aria-label="${names[c]}" aria-pressed="${c === evColor}" onclick="evPickColor('${c}')"></button>`).join('');
+}
+function evAddLink(id) { if (id && !evLinks.includes(id)) evLinks.push(id); evRenderLinks(); }
+function evRenderLinks() {
+  const box = document.getElementById('ev-links');
+  box.innerHTML = evLinks.map(id => tasks.find(t => t.id === id)).filter(Boolean).map(t =>
+    `<div class="cal-link${t.status === 'done' ? ' is-finished' : ''}"><span class="cal-text">${escHtml(t.title)}</span><button type="button" data-unlink="${escHtml(t.id)}" title="연동 해제" aria-label="${escHtml(t.title)} 연동 해제">✕</button></div>`).join('');
+  box.onclick = e => {
+    const btn = e.target.closest('[data-unlink]');
+    if (btn) { evLinks = evLinks.filter(x => x !== btn.dataset.unlink); evRenderLinks(); }
+  };
+  const groups = new Map();
+  activeTasks().filter(t => !evLinks.includes(t.id)).forEach(t => { const key = t.project || '프로젝트 없음'; groups.set(key, [...(groups.get(key) || []), t]); });
+  document.getElementById('ev-link').innerHTML = `<option value="">＋ 업무 선택</option>` + [...groups].map(([name, own]) =>
+    `<optgroup label="${escHtml(name)}">${own.map(t => `<option value="${escHtml(t.id)}">${escHtml(t.title)}</option>`).join('')}</optgroup>`).join('');
+}
+function saveEvent() {
+  const get = field => document.getElementById('ev-' + field).value;
+  const fail = (field, message) => { document.getElementById('ev-error').textContent = message; document.getElementById('ev-' + field).focus(); };
+  const title = get('title').trim(), start = get('start'), end = get('end') || start, time = get('time'), timeEnd = get('time-end');
+  if (!title) return fail('title', '일정 이름을 입력해 주세요.');
+  if (!start) return fail('start', '시작일을 선택해 주세요.');
+  if (end < start) return fail('end', '종료일은 시작일보다 빠를 수 없어요.');
+  if (timeEnd && !time) return fail('time', '시작 시간도 입력해 주세요.');
+  if (start === end && timeEnd && timeEnd < time) return fail('time-end', '종료 시간은 시작 시간보다 빠를 수 없어요.');
+  const orig = events.find(x => x.id === evId);
+  const data = { ...(orig || { id:uid(), createdAt:Date.now() }), title, start, end, time, timeEnd, color:evColor, memo:get('memo'), taskIds:[...evLinks] };
+  if (orig) events[events.indexOf(orig)] = data; else events.push(data);
+  persist();
+  closeEventModal();
+  renderAll();
+}
+function deleteEvent() {
+  const ev = events.find(x => x.id === evId);
+  if (!ev) return;
+  askDelete(`"${ev.title}" 일정을 삭제할까요?`, eventTasks(ev).length ? '연동된 업무는 삭제되지 않고 보드에 그대로 남습니다.' : '삭제하면 되돌릴 수 없습니다.', () => {
+    events = events.filter(x => x.id !== ev.id);
+    closeEventModal();
   });
 }
 
@@ -1917,6 +2417,7 @@ function fsCollect() {
     tasks: fsReadJsonKey('ws_tasks', []),
     projects: fsReadJsonKey('ws_projects', []),
     goals: fsReadJsonKey('ws_goals', []),
+    events: fsReadJsonKey('ws_events', []),
     memo: localStorage.getItem('ws_memo') || '',
   };
 }
@@ -1925,6 +2426,7 @@ function fsHasRealTasks(list) {
   if (!list.length) return false;
   return list.length > FS_SAMPLE_TITLES.length || !list.every(t => FS_SAMPLE_TITLES.includes(t.title));
 }
+function fsHasRealData(data) { return fsHasRealTasks(data.tasks) || (data.events || []).length > 0; }
 function fsIsValid(data) {
   return !!data && data.app === 'TaskTracker' && Array.isArray(data.tasks);
 }
@@ -1991,7 +2493,7 @@ async function fsSaveNow() {
   if (!fsDir || fsState === 'paused') return;
   if (fsSaving) { fsPending = true; return; }
   const data = fsCollect();
-  if (!fsHasRealTasks(data.tasks)) { fsSetState('waiting'); return; }
+  if (!fsHasRealData(data)) { fsSetState('waiting'); return; }
   fsSaving = true;
   try {
     await fsWriteJson(fsDir, FS_MAIN_FILE, data);
@@ -2060,14 +2562,14 @@ async function fsPickFolder() {
 
   if (saved === undefined) { fsShowUnreadable(); return; }
   const local = fsCollect();
-  if (saved === null || (fsSameTasks(saved.tasks, local.tasks) && fsSameTasks(saved.goals || [], local.goals))) { await fsConnect(dir); return; }
-  if (fsHasRealTasks(local.tasks)) fsShowConflict(dir, saved, local);
+  if (saved === null || (fsSameTasks(saved.tasks, local.tasks) && fsSameTasks(saved.goals || [], local.goals) && fsSameTasks(saved.events || [], local.events))) { await fsConnect(dir); return; }
+  if (fsHasRealData(local)) fsShowConflict(dir, saved, local);
   else fsShowFound(dir, saved);
 }
 async function fsRestore(dir, saved) {
   const local = fsCollect();
   try {
-    if (fsHasRealTasks(local.tasks)) await fsSafetyCopy(dir, 'before-restore', local);
+    if (fsHasRealData(local)) await fsSafetyCopy(dir, 'before-restore', local);
   } catch(e) {
     console.error('복원 전 사본 저장 실패', e);
     fsShowFailed('복원 전에 현재 데이터를 보관하지 못해서 복원을 멈췄어요. 현재 데이터는 그대로예요.');
@@ -2076,6 +2578,7 @@ async function fsRestore(dir, saved) {
   localStorage.setItem('ws_tasks', JSON.stringify(saved.tasks));
   if (Array.isArray(saved.projects)) localStorage.setItem('ws_projects', JSON.stringify(saved.projects));
   localStorage.setItem('ws_goals', JSON.stringify(Array.isArray(saved.goals) ? saved.goals : []));
+  localStorage.setItem('ws_events', JSON.stringify(Array.isArray(saved.events) ? saved.events : []));
   localStorage.setItem('ws_memo', saved.memo || '');
   load();
   renderAll();
@@ -2131,7 +2634,7 @@ function fsEscape(text) {
 }
 function fsDescribe(label, data) {
   const when = data.savedAt ? ` · ${fsFormatTime(data.savedAt)}` : '';
-  return `<strong>${label}</strong>: 세부업무 ${data.tasks.length}개${when}`;
+  return `<strong>${label}</strong>: 세부업무 ${data.tasks.length}개, 일정 ${(data.events || []).length}개${when}`;
 }
 function fsShowModal(title, body, actions) {
   document.getElementById('fs-modal-title').textContent = title;
@@ -2195,7 +2698,7 @@ function fsShowFailed(message) {
 function fsShowStatus() {
   const folder = `<p><strong>저장 폴더</strong>: ${fsEscape(fsDir.name)}</p>`;
   const body = fsState === 'waiting'
-    ? `${folder}<p>지금은 세부업무가 없거나 샘플뿐이라, 기존 파일을 지키기 위해 저장하지 않고 있어요. 세부업무를 추가하면 다시 저장돼요.</p>`
+    ? `${folder}<p>지금은 일정이 없고 세부업무도 없거나 샘플뿐이라, 기존 파일을 지키기 위해 저장하지 않고 있어요. 세부업무나 일정을 추가하면 다시 저장돼요.</p>`
     : `${folder}<p><strong>마지막 저장</strong>: ${fsLastSaved ? fsFormatTime(fsLastSaved) : '-'}</p>
        <p>날짜별 사본은 <strong>backups</strong> 폴더에 최근 ${FS_DAILY_KEEP}일치를 보관해요.</p>`;
   fsShowModal('💾 자동 저장', body,
