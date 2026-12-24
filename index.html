@@ -519,6 +519,10 @@
     .cal-day.drop { background:#2E7CD633; }
     .cal-num { display:inline-flex; align-items:center; justify-content:center; min-width:21px; height:21px; font-size:12px; font-family:inherit; border:none; background:none; border-radius:11px; color:var(--text-primary); cursor:pointer; }
     .cal-sun { color:#C0392B; }
+    .cal-day-head { display:flex; align-items:center; gap:3px; min-width:0; }
+    .cal-day-head .cal-num { flex-shrink:0; }
+    .cal-holiday { min-width:0; font-size:11px; color:#C0392B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .cal-day.out .cal-holiday { opacity:0.45; }
     .cal-sat { color:#2E7CD6; }
     .cal-num.today { background:#185FA5; color:#fff; font-weight:600; }
     .cal-more { position:absolute; left:4px; right:4px; bottom:2px; height:19px; border:none; background:none; font-family:inherit; font-size:11px; text-align:left; padding:0 5px; color:var(--text-secondary); cursor:pointer; border-radius:4px; }
@@ -1979,6 +1983,56 @@ function calToast(message, undo) {
   calToastTimer = setTimeout(() => box.classList.remove('open'), 7000);
 }
 
+/* ── 대한민국 공휴일 ──
+   해마다 규칙으로 계산한다. 선거일·임시공휴일은 계산할 수 없으므로 정해지면 HOLIDAY_EXTRA에 추가한다.
+   sub: 대체공휴일을 적용하기 시작한 해, since: 공휴일이 된 해 */
+const HOLIDAY_FROM = 2022;
+const HOLIDAY_FIXED = [
+  { md:'01-01', name:'신정' }, { md:'03-01', name:'삼일절', sub:2022 }, { md:'05-01', name:'노동절', since:2026, sub:2026 },
+  { md:'05-05', name:'어린이날', sub:2022 }, { md:'06-06', name:'현충일' }, { md:'07-17', name:'제헌절', since:2026, sub:2026 },
+  { md:'08-15', name:'광복절', sub:2022 }, { md:'10-03', name:'개천절', sub:2022 }, { md:'10-09', name:'한글날', sub:2022 },
+  { md:'12-25', name:'성탄절', sub:2023 }
+];
+const HOLIDAY_EXTRA = {
+  '2022-03-09':'대통령 선거일', '2022-06-01':'지방선거일', '2023-10-02':'임시공휴일', '2024-04-10':'국회의원 선거일',
+  '2024-10-01':'임시공휴일', '2025-01-27':'임시공휴일', '2025-06-03':'대통령 선거일', '2026-06-03':'지방선거일',
+  '2028-04-12':'국회의원 선거일'
+};
+const holidayCache = {};
+/* 음력 날짜(월/일) → 그해의 양력 날짜 */
+function lunarDays(year) {
+  const found = {}, fmt = new Intl.DateTimeFormat('en-u-ca-dangi', { month:'numeric', day:'numeric' });
+  if (fmt.resolvedOptions().calendar !== 'dangi') return found;   /* 음력을 모르는 브라우저에서는 음력 공휴일을 뺀다 */
+  for (let d = new Date(year, 0, 1, 12); d.getFullYear() === year; d.setDate(d.getDate() + 1)) found[fmt.format(d)] ??= calYmd(d);
+  return found;
+}
+function holidaysOf(year) {
+  if (year < HOLIDAY_FROM) return {};
+  if (holidayCache[year]) return holidayCache[year];
+  const list = HOLIDAY_FIXED.filter(h => year >= (h.since || 0)).map(h => ({ day:`${year}-${h.md}`, name:h.name, sub:year >= (h.sub || Infinity), sat:true }));
+  const lunar = lunarDays(year), buddha = lunar['4/8'];
+  if (buddha) list.push({ day:buddha, name:'부처님오신날', sub:year >= 2023, sat:true });
+  [['1/1','설날'], ['8/15','추석']].forEach(([key, name]) => {
+    if (lunar[key]) [-1, 0, 1].forEach(n => list.push({ day:calAdd(lunar[key], n), name:n ? name + ' 연휴' : name, sub:true, sat:false }));
+  });
+  const names = {};
+  const add = (day, name) => { names[day] = names[day] ? `${names[day]}·${name}` : name; };
+  list.forEach(h => add(h.day, h.name));
+  Object.keys(HOLIDAY_EXTRA).filter(day => day.startsWith(year + '-')).forEach(day => add(day, HOLIDAY_EXTRA[day]));
+  /* 일요일·다른 공휴일과 겹치면(설·추석이 아니면 토요일도) 그 뒤 첫 평일이 대체공휴일. 연휴는 끝난 다음 날부터 찾는다 */
+  const moved = new Set();
+  list.filter(h => h.sub).sort((a, b) => a.day.localeCompare(b.day)).forEach(h => {
+    const dow = calDate(h.day).getDay(), overlap = list.some(o => o !== h && o.day === h.day);
+    if (moved.has(h.day) || !(dow === 0 || (dow === 6 && h.sat) || overlap)) return;
+    moved.add(h.day);
+    let day = calAdd(h.day, 1);
+    while (names[day] || [0, 6].includes(calDate(day).getDay())) day = calAdd(day, 1);
+    names[day] = '대체공휴일';
+  });
+  return holidayCache[year] = names;
+}
+function holidayName(day) { return holidaysOf(+day.slice(0, 4))[day] || ''; }
+
 /* 달력에 그릴 항목: 직접 쓴 일정 + 날짜에 등록한 업무 */
 function calItems() {
   return [
@@ -2053,9 +2107,9 @@ function renderCalendar() {
     if (plan.hidden.some(Boolean)) plan = calLayout(items, first, w === 0, cap - 1);   /* 맨 아래 줄은 "더 보기" 자리 */
     html += `<div class="cal-week" data-first="${first}">`;
     for (let d = 0; d < 7; d++) {
-      const day = calAdd(first, d), date = calDate(day);
-      const cls = day === today ? ' today' : d === 0 ? ' cal-sun' : d === 6 ? ' cal-sat' : '';
-      html += `<div class="cal-day${date.getMonth() === month ? '' : ' out'}" data-day="${day}"><button class="cal-num${cls}" aria-label="${calLabel(day)} 일정 추가">${date.getDate()}</button>${plan.hidden[d] ? `<button class="cal-more" data-more="${day}">+${plan.hidden[d]}개 더 보기</button>` : ''}</div>`;
+      const day = calAdd(first, d), date = calDate(day), holiday = holidayName(day);
+      const cls = day === today ? ' today' : d === 0 || holiday ? ' cal-sun' : d === 6 ? ' cal-sat' : '';
+      html += `<div class="cal-day${date.getMonth() === month ? '' : ' out'}" data-day="${day}"><div class="cal-day-head"><button class="cal-num${cls}" aria-label="${calLabel(day)}${holiday ? ' ' + holiday : ''} 일정 추가">${date.getDate()}</button>${holiday ? `<span class="cal-holiday" title="${holiday}">${holiday}</span>` : ''}</div>${plan.hidden[d] ? `<button class="cal-more" data-more="${day}">+${plan.hidden[d]}개 더 보기</button>` : ''}</div>`;
     }
     html += plan.segs.map(calSegHtml).join('') + '</div>';
   }
@@ -2074,7 +2128,7 @@ function renderCalSide() {
 function calShowDay(day) {
   const html = calItems().filter(it => it.start <= day && it.end >= day)
     .map(it => calBarHtml(it, '', false) + it.subs.map(calSubHtml).join('')).join('');
-  fsShowModal(calLabel(day), `<div id="cal-day-list">${html}</div>`, [
+  fsShowModal(calLabel(day) + (holidayName(day) ? ' · ' + holidayName(day) : ''), `<div id="cal-day-list">${html}</div>`, [
     { label:'닫기', run:fsCloseModal },
     { label:'＋ 일정', primary:true, run:() => { fsCloseModal(); openEventModal(null, day); } }
   ]);
